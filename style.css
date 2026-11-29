@@ -1,0 +1,191 @@
+:root {
+    --bg-halaman: #f4f6f9;
+    --bg-card: #ffffff;
+    --border-card: #dce1e7;
+    --teks-utama: #1f2937;
+    --teks-sekunder: #4b5563;
+    --aksen-utama: #2563eb;
+    --aksen-hover: #1d4ed8;
+    --bg-opsi-hover: #eff6ff;
+    --warna-benar: #15803d;
+    --warna-salah: #b91c1c;
+    --bg-btn-sekunder: #e5e7eb;
+    --bg-btn-sekunder-hover: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--teks-utama);
+    background-color: var(--bg-halaman);
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 1.5rem auto;
+}
+
+.page-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-card);
+}
+
+.page-header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.75rem;
+    color: var(--teks-utama);
+}
+
+.info-halaman {
+    margin: 0 0 1rem 0;
+    font-size: 0.95rem;
+    color: var(--teks-sekunder);
+}
+
+.pesan-kosong {
+    padding: 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+}
+
+/* Mobile-first: 1 card per baris (< 640px) */
+.soal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 1rem;
+}
+
+/* Layar sedang: 2 card per baris (640px - 1023px) */
+@media (min-width: 640px) {
+    .soal-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Layar lebar: 3 card per baris (>= 1024px) */
+@media (min-width: 1024px) {
+    .soal-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.soal-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.pertanyaan-text {
+    font-weight: bold;
+    margin-bottom: 0.85rem;
+    color: var(--teks-utama);
+}
+
+.opsi-list {
+    display: block;
+}
+
+.opsi-item {
+    display: block;
+    padding: 0.45rem 0.5rem;
+    margin-bottom: 0.35rem;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--teks-sekunder);
+}
+
+.opsi-item:hover {
+    background-color: var(--bg-opsi-hover);
+    color: var(--teks-utama);
+}
+
+.opsi-item input[type="radio"] {
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.nav-buttons {
+    margin-top: 1.5rem;
+    display: block;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.35rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin-right: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--aksen-utama);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--aksen-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-btn-sekunder);
+    color: var(--teks-utama);
+    border-color: var(--border-card);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-btn-sekunder-hover);
+}
+
+.kesimpulan-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 0.85rem;
+}
+
+.kesimpulan-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+
+.teks-benar {
+    color: var(--warna-benar);
+    font-weight: bold;
+}
+
+.teks-salah {
+    color: var(--warna-salah);
+    font-weight: bold;
+}
+
+.teks-kunci {
+    margin-top: 0.25rem;
+    color: var(--teks-sekunder);
+}
+
+.skor-box {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-card);
+    border: 2px solid var(--aksen-utama);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--teks-utama);
+}
