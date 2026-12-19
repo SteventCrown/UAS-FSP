@@ -13,7 +13,7 @@ if (isset($_GET['reset']) && $_GET['reset'] == '1') {
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (isset($_POST['aksi'])) {
     if (isset($_POST['jawaban']) && is_array($_POST['jawaban'])) {
         if (!isset($_SESSION['jawaban'])) {
             $_SESSION['jawaban'] = array();
@@ -57,10 +57,10 @@ if (count($daftar_halaman) > 0) {
     <script src="jquery-3.7.1.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="page-header">
+    <main class="container">
+        <header class="page-header">
             <h1>Kuis Online</h1>
-        </div>
+        </header>
 
         <?php if (count($daftar_halaman) == 0 || count($soal_list) == 0) { ?>
             <p class="pesan-kosong">Belum ada data soal pada database fullstack.</p>
@@ -70,12 +70,12 @@ if (count($daftar_halaman) > 0) {
                     <input type="hidden" id="halaman_aktif" name="halaman_aktif" value="<?php echo $halaman_aktif; ?>">
                     <p class="info-halaman">Halaman 1 dari <?php echo count($daftar_halaman); ?></p>
 
-                    <div class="soal-grid">
+                    <section class="soal-grid">
                         <?php foreach ($soal_list as $soal) { ?>
                             <?php
                             $idsoal = (int)$soal['idsoal'];
                             $nomor = (int)$soal['nomor'];
-                            $pertanyaan = htmlentities((string)$soal['pertanyaan']);
+                            $pertanyaan = htmlentities($soal['pertanyaan']);
                             $opsi_list = $jawabanObj->getJawabanBySoal($idsoal);
 
                             $selected_idjawaban = null;
@@ -83,7 +83,7 @@ if (count($daftar_halaman) > 0) {
                                 $selected_idjawaban = (int)$_SESSION['jawaban'][$idsoal]['idjawaban'];
                             }
                             ?>
-                            <div class="soal-card">
+                            <article class="soal-card">
                                 <div class="pertanyaan-text">
                                     <?php echo $nomor; ?>. <?php echo $pertanyaan; ?>
                                 </div>
@@ -91,15 +91,15 @@ if (count($daftar_halaman) > 0) {
                                     <?php foreach ($opsi_list as $opsi) { ?>
                                         <?php
                                         $idjawaban = (int)$opsi['idjawaban'];
-                                        $isi_jawaban = htmlentities((string)$opsi['isi_jawaban']);
+                                        $isi_jawaban = htmlentities($opsi['isi_jawaban']);
                                         $is_checked = ($selected_idjawaban == $idjawaban) ? 'checked' : '';
                                         $input_id = "opsi_" . $idsoal . "_" . $idjawaban;
                                         ?>
                                         <label class="opsi-item" for="<?php echo $input_id; ?>">
                                             <input type="radio"
-                                                   class="radio_jawaban"
                                                    id="<?php echo $input_id; ?>"
                                                    name="jawaban[<?php echo $idsoal; ?>]"
+                                                   data-idsoal="<?php echo $idsoal; ?>"
                                                    value="<?php echo $idjawaban; ?>"
                                                    <?php echo $is_checked; ?>
                                                    required>
@@ -107,9 +107,9 @@ if (count($daftar_halaman) > 0) {
                                         </label>
                                     <?php } ?>
                                 </div>
-                            </div>
+                            </article>
                         <?php } ?>
-                    </div>
+                    </section>
 
                     <div class="nav-buttons">
                         <?php if (!$is_first) { ?>
@@ -124,26 +124,25 @@ if (count($daftar_halaman) > 0) {
                 </div>
             </form>
         <?php } ?>
-    </div>
+    </main>
 
     <script>
         function kirimAjaxHalaman(aksi) {
-            var dataKirim = {};
-            dataKirim['aksi'] = aksi;
-            dataKirim['halaman_aktif'] = $('#halaman_aktif').val();
+            var halaman = $('#halaman_aktif').val();
+            var jawaban = {};
 
-            var daftarRadio = document.getElementsByClassName('radio_jawaban');
-            for (var i = 0; i < daftarRadio.length; i++) {
-                if (daftarRadio[i].checked) {
-                    dataKirim[daftarRadio[i].name] = daftarRadio[i].value;
-                }
-            }
+            $("input[type='radio']:checked").each(function() {
+                var idsoal = $(this).attr('data-idsoal');
+                jawaban[idsoal] = $(this).val();
+            });
 
-            $.post('ajax_soal.php', dataKirim)
-                .done(function(data) {
-                    $('#area_soal').html(data);
-                    window.scrollTo(0, 0);
-                });
+            $.post('ajax_soal.php', {
+                halaman_aktif: halaman,
+                aksi: aksi,
+                jawaban: jawaban
+            }).done(function(data) {
+                $('#area_soal').html(data);
+            });
         }
 
         $('body').on('click', '#btn_next', function() {

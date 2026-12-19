@@ -65,12 +65,12 @@ $soal_list = $soalObj->getSoalByHalaman($halaman_tampil);
 <input type="hidden" id="halaman_aktif" name="halaman_aktif" value="<?php echo $halaman_tampil; ?>">
 <p class="info-halaman">Halaman <?php echo ($target_index + 1); ?> dari <?php echo count($daftar_halaman); ?></p>
 
-<div class="soal-grid">
+<section class="soal-grid">
     <?php foreach ($soal_list as $soal) { ?>
         <?php
         $idsoal = (int)$soal['idsoal'];
         $nomor = (int)$soal['nomor'];
-        $pertanyaan = htmlentities((string)$soal['pertanyaan']);
+        $pertanyaan = htmlentities($soal['pertanyaan']);
         $opsi_list = $jawabanObj->getJawabanBySoal($idsoal);
 
         $selected_idjawaban = null;
@@ -78,7 +78,7 @@ $soal_list = $soalObj->getSoalByHalaman($halaman_tampil);
             $selected_idjawaban = (int)$_SESSION['jawaban'][$idsoal]['idjawaban'];
         }
         ?>
-        <div class="soal-card">
+        <article class="soal-card">
             <div class="pertanyaan-text">
                 <?php echo $nomor; ?>. <?php echo $pertanyaan; ?>
             </div>
@@ -86,15 +86,15 @@ $soal_list = $soalObj->getSoalByHalaman($halaman_tampil);
                 <?php foreach ($opsi_list as $opsi) { ?>
                     <?php
                     $idjawaban = (int)$opsi['idjawaban'];
-                    $isi_jawaban = htmlentities((string)$opsi['isi_jawaban']);
+                    $isi_jawaban = htmlentities($opsi['isi_jawaban']);
                     $is_checked = ($selected_idjawaban == $idjawaban) ? 'checked' : '';
                     $input_id = "opsi_" . $idsoal . "_" . $idjawaban;
                     ?>
                     <label class="opsi-item" for="<?php echo $input_id; ?>">
                         <input type="radio"
-                               class="radio_jawaban"
                                id="<?php echo $input_id; ?>"
                                name="jawaban[<?php echo $idsoal; ?>]"
+                               data-idsoal="<?php echo $idsoal; ?>"
                                value="<?php echo $idjawaban; ?>"
                                <?php echo $is_checked; ?>
                                required>
@@ -102,9 +102,9 @@ $soal_list = $soalObj->getSoalByHalaman($halaman_tampil);
                     </label>
                 <?php } ?>
             </div>
-        </div>
+        </article>
     <?php } ?>
-</div>
+</section>
 
 <div class="nav-buttons">
     <?php if (!$is_first) { ?>

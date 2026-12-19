@@ -18,18 +18,17 @@ $skor_akhir = 0;
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="page-header">
+    <main class="container">
+        <header class="page-header">
             <h1>Halaman Kesimpulan</h1>
-            <p class="info-halaman">Berikut adalah hasil jawaban dan skor akhir Anda:</p>
-        </div>
+        </header>
 
-        <div class="kesimpulan-list">
+        <section class="kesimpulan-list">
             <?php foreach ($semua_soal as $s) { ?>
                 <?php
                 $idsoal = (int)$s['idsoal'];
                 $nomor = (int)$s['nomor'];
-                $pertanyaan = htmlentities((string)$s['pertanyaan']);
+                $pertanyaan = htmlentities($s['pertanyaan']);
 
                 $user_info = isset($_SESSION['jawaban'][$idsoal]) ? $_SESSION['jawaban'][$idsoal] : null;
                 $user_jawaban = null;
@@ -43,25 +42,25 @@ $skor_akhir = 0;
                     }
                 }
                 ?>
-                <div class="kesimpulan-item">
+                <article class="kesimpulan-item">
                     <div class="pertanyaan-text">
                         <?php echo $nomor; ?>. <?php echo $pertanyaan; ?>
                     </div>
                     <?php if ($user_jawaban) { ?>
                         <?php if ($is_benar) { ?>
                             <div class="teks-benar">
-                                Jawaban user : <?php echo htmlentities((string)$user_jawaban['isi_jawaban']); ?> (benar)
+                                Jawaban user : <?php echo htmlentities($user_jawaban['isi_jawaban']); ?> (benar)
                             </div>
                         <?php } else { ?>
                             <div class="teks-salah">
-                                Jawaban user : <?php echo htmlentities((string)$user_jawaban['isi_jawaban']); ?> (salah)
+                                Jawaban user : <?php echo htmlentities($user_jawaban['isi_jawaban']); ?> (salah)
                             </div>
                             <?php
                             $kunci = $jawabanObj->getJawabanBenarBySoal($idsoal);
                             if ($kunci) {
                             ?>
                                 <div class="teks-kunci">
-                                    Jawaban benar : <?php echo htmlentities((string)$kunci['isi_jawaban']); ?>
+                                    Jawaban benar : <?php echo htmlentities($kunci['isi_jawaban']); ?>
                                 </div>
                             <?php } ?>
                         <?php } ?>
@@ -74,13 +73,13 @@ $skor_akhir = 0;
                         if ($kunci) {
                         ?>
                             <div class="teks-kunci">
-                                Jawaban benar : <?php echo htmlentities((string)$kunci['isi_jawaban']); ?>
+                                Jawaban benar : <?php echo htmlentities($kunci['isi_jawaban']); ?>
                             </div>
                         <?php } ?>
                     <?php } ?>
-                </div>
+                </article>
             <?php } ?>
-        </div>
+        </section>
 
         <div class="skor-box">
             Skor Akhir : <?php echo $skor_akhir; ?>
@@ -92,6 +91,6 @@ $skor_akhir = 0;
                 <input type="submit" value="PLAY AGAIN" class="btn btn-primary">
             </form>
         </div>
-    </div>
+    </main>
 </body>
 </html>
